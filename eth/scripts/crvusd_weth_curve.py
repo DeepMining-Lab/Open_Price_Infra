@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-License-Identifier: MIT
 # © 2025 HES-SO / HEG Geneva / Deep Mining Lab / FairOnChain / Open Price ETH
 #
 # Curve pool crvUSD/WETH — 0x6e5492f8Ea2370844eE098a56dD88e1717E4A9C2
