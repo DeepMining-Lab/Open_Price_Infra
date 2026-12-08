@@ -180,6 +180,10 @@ logo_img: /assets/img/faironchain-white.png
   font-size: 0.98rem;
   text-align: center;
 }
+.usecase-card a {
+  color: #0f766e;
+  font-weight: 600;
+}
 .footer-card {
   max-width: 900px;
   margin: 0 auto 5rem;
@@ -264,7 +268,7 @@ logo_img: /assets/img/faironchain-white.png
       </div>
       <div class="fair-card">
         <h3>♻️ Reusable</h3>
-        <p>Per-row provenance, open-source extraction scripts and a CC BY 4.0 license make every file reusable and verifiable.</p>
+        <p>Per-row provenance, open-source extraction scripts and a CC BY-SA 4.0 license make every file reusable and verifiable.</p>
       </div>
     </div>
   </section>
@@ -337,6 +341,20 @@ logo_img: /assets/img/faironchain-white.png
       <div class="usecase-card">
         <h3>Replication &amp; peer review</h3>
         <p>The open extraction scripts and the per-row provenance (run id, script hash, node, block) let other researchers re-run an extraction and compare it with the published file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="license-citation">
+    <h2>License &amp; citation</h2>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <h3>CC BY-SA 4.0</h3>
+        <p>The datasets and this documentation are published under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">Creative Commons Attribution-ShareAlike 4.0 International license</a>: you may share and adapt them, including for commercial purposes, as long as you give appropriate credit and distribute your adaptations under the same license. The extraction code is under the MIT License.</p>
+      </div>
+      <div class="usecase-card">
+        <h3>How to cite</h3>
+        <p>If you use these datasets, please cite: N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, “SoK: Unified Blockchain Data Structure”, <em>2025 7th International Conference on Blockchain Computing and Applications (BCCA)</em>, IEEE, 2025, pp. 310–325, doi:<a href="https://doi.org/10.1109/BCCA66705.2025.11229695" target="_blank" rel="noopener">10.1109/BCCA66705.2025.11229695</a>.</p>
       </div>
     </div>
   </section>

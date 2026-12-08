@@ -31,7 +31,8 @@ page_class: ethereum-page
   "url": "https://fair.deepmining.ch/ethereum",
   "temporalCoverage": {{ coverage_start | append: "/.." | jsonify }},
   "keywords": ["Ethereum", "ETH", "LINK", "UNI", "AAVE", "COMP", "USDC", "USDT", "Chainlink", "Uniswap V2", "Uniswap V3", "SushiSwap", "On-chain price", "Crypto dataset"],
-  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "citation": "N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, SoK: Unified Blockchain Data Structure, 2025 7th International Conference on Blockchain Computing and Applications (BCCA), IEEE, 2025, pp. 310-325, https://doi.org/10.1109/BCCA66705.2025.11229695",
   "creator": {
     "@type": "Organization",
     "name": "FairOnChain",
@@ -578,6 +579,14 @@ curl -fsS -H "X-Auth: $TOKEN" -O https://files.deepmining.ch/api/raw/ethereum/pr
         <div class="dataset-reference">
           <a class="dataset-button" href="{{ data.explorer_url }}" target="_blank" rel="noopener">Open the Explorer ↗</a>
           <a class="dataset-button" href="/contact?subject=api-key">Request a test key</a>
+        </div>
+      </div>
+      <div class="usecase-card">
+        <h3>License &amp; citation</h3>
+        <p>The datasets are published under CC BY-SA 4.0: you may share and adapt them, including for commercial purposes, with appropriate credit and under the same license. If you use them, please cite the FairOnChain article (Tovanich et al., BCCA 2025).</p>
+        <div class="dataset-reference">
+          <a class="dataset-button" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0 ↗</a>
+          <a class="dataset-button" href="https://doi.org/10.1109/BCCA66705.2025.11229695" target="_blank" rel="noopener">Cite the article ↗</a>
         </div>
       </div>
     </div>

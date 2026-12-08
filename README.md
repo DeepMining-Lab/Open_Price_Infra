@@ -67,12 +67,36 @@ Feel free to clone or fork any of the extraction scripts, contribute improvement
 
 ## 🧾 License
 
-`SPDX-License-Identifier: MIT` for the code, `SPDX-License-Identifier: CC-BY-4.0` for the data and the documentation.
+`SPDX-License-Identifier: MIT` for the code, `SPDX-License-Identifier: CC-BY-SA-4.0` for the data and the documentation.
 
 - **Extraction code** (the `scripts/` folder of each asset, `tools/`, Dockerfiles and entrypoints): MIT License, see [`LICENSE`](LICENSE).
-- **Datasets** (the CSV files published at <https://files.deepmining.ch/files/ethereum/prices/>) **and documentation** (the README files and the `docs/` site): Creative Commons Attribution 4.0 International (CC BY 4.0), see [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt).
+- **Datasets** (the CSV files published at <https://files.deepmining.ch/files/ethereum/prices/>) **and documentation** (the README files and the `docs/` site): Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), see [`LICENSES/CC-BY-SA-4.0.txt`](LICENSES/CC-BY-SA-4.0.txt). You may share and adapt them, including for commercial purposes, as long as you give appropriate credit and distribute your adaptations under the same license.
 
-Versions of this repository up to commit `01752d1e67` were distributed under CC BY 4.0 as a whole (`LICENSE.txt`, and the `SPDX-License-Identifier: CC-BY-4.0` line at the top of each script); that grant remains valid for those versions.
+### 📚 How to cite
+
+If you use these datasets, please cite the FairOnChain article:
+
+> N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli,
+> "SoK: Unified Blockchain Data Structure", in *2025 7th International Conference on Blockchain Computing and
+> Applications (BCCA)*, IEEE, 2025, pp. 310–325, doi:[10.1109/BCCA66705.2025.11229695](https://doi.org/10.1109/BCCA66705.2025.11229695).
+
+```bibtex
+@inproceedings{tovanich2025sok,
+  author    = {Tovanich, Natkamon and Sas, Madalina I. and Lebrun, Christophe and Thadthapong, Munthitra and Knottenbelt, William J. and Gaudinat, Arnaud and Mattavelli, Marco},
+  title     = {{SoK}: Unified Blockchain Data Structure},
+  booktitle = {2025 7th International Conference on Blockchain Computing and Applications (BCCA)},
+  publisher = {IEEE},
+  year      = {2025},
+  pages     = {310--325},
+  doi       = {10.1109/BCCA66705.2025.11229695}
+}
+```
+
+The extraction software itself is described in [`CITATION.cff`](CITATION.cff) (GitHub shows it as "Cite this repository").
+
+### Earlier versions
+
+Until December 2026, the data and the documentation were published under CC BY 4.0 (see [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)); that grant remains valid for the copies obtained under it, including the data version `a87252328cd8246d` described below. Versions of this repository up to commit `01752d1e67` were distributed under CC BY 4.0 as a whole (`LICENSE.txt`, and the `SPDX-License-Identifier: CC-BY-4.0` line at the top of each script); that grant remains valid for those versions.
 
 ## 🔁 Recovering the data version of a publication
 
