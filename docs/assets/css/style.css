@@ -87,6 +87,12 @@ body {
   box-sizing: border-box;
 }
 
+/* Espace en haut des pages sans hero : même hauteur que les titres vides qu'il remplace,
+   car le logo Ethereum et la page Contact sont remontés par une marge négative */
+.page-spacer {
+  height: 182px;
+}
+
 /* When there is no hero, still add comfortable margins */
 main > article {
   max-width: 1100px;
@@ -184,11 +190,14 @@ header{
   position: relative;
 }
 
-#logo a h1 {
-  color: #000 !important;
-  text-decoration: none;
+#logo .logo-text {
+  margin: 10px auto;
+  color: #000;
+  font-family: 'Space Mono';
   font-size: 22px;
-  margin-bottom: 10px !important;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-align: center;
 }
 
 .main-menu {
@@ -345,6 +354,9 @@ p a, p a:link, p a:active, p a:hover, p a:visited { color: #00dfcf !important; }
 header a, header a:link, header a:active, header a:hover, header a:visited,
 footer a, footer a:link, footer a:active, footer a:hover, footer a:visited,
 em { color: #022c22 !important; }
+
+/* Bas du pied de page, sur fond sombre : le vert foncé y serait illisible */
+footer > .wrapper a { color: #00dfcf !important; }
 
 .site-nav .page-link,
 .site-nav .page-link:link,
@@ -1033,7 +1045,7 @@ body.ethereum-page .usecase-card .dataset-button {
   }
 }
 
-/* Page Contact : formulaire envoyé par e-mail via Formspree, dans le même panneau
+/* Page Contact : adresse e-mail, puis les clés de test dans le même panneau
  * que la section API de l'accueil (.api-panel)
  * ----------------------------------------------
  */
@@ -1049,14 +1061,23 @@ body.ethereum-page .usecase-card .dataset-button {
 }
 .contact-page .contact-intro {
   max-width: 680px;
-  margin: 0 auto 2.4rem;
+  margin: 0 auto 1.2rem;
   text-align: center;
   line-height: 1.6;
   color: rgba(236, 254, 255, 0.84);
 }
+.contact-page .contact-email {
+  margin: 0 auto 2.4rem;
+  text-align: center;
+}
+.contact-page .contact-email a {
+  font-size: clamp(0.8rem, 4vw, 1.4rem);
+  font-weight: 700;
+}
 .home-page .contact-panel {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 680px;
+  margin: 0 auto;
 }
 .home-page .contact-panel h2 {
   display: block;
@@ -1065,97 +1086,9 @@ body.ethereum-page .usecase-card .dataset-button {
   letter-spacing: 0.04em;
   text-align: left;
 }
-.contact-form {
-  display: grid;
-  gap: 1rem;
-}
-.contact-form label {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #5eead4;
-}
-.contact-form label span {
-  font-family: inherit;
-  font-size: inherit;
-  text-transform: none;
-  letter-spacing: 0;
-  color: rgba(236, 254, 255, 0.6);
-}
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(45, 212, 191, 0.35);
-  border-radius: 12px;
-  background-color: rgba(2, 16, 9, 0.6);
-  color: #ecfeff;
-  color-scheme: dark;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.contact-form textarea {
-  min-height: 9rem;
-  resize: vertical;
-}
-.contact-form input:focus-visible,
-.contact-form select:focus-visible,
-.contact-form textarea:focus-visible,
-.contact-form button:focus-visible {
-  outline: 3px solid rgba(34, 211, 238, 0.55);
-  outline-offset: 2px;
-}
-.home-page .contact-form button {
-  justify-self: start;
-  border: 0;
-  cursor: pointer;
-  font-family: 'Space Mono', monospace;
-  font-size: 1rem;
-}
-.home-page .contact-form button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-  transform: none;
-}
-/* Champ piège anti-spam, invisible pour les visiteurs */
-.contact-form .contact-hp {
-  display: none;
-}
-.home-page .contact-panel .contact-hint,
-.home-page .contact-panel .contact-status,
-.home-page .contact-panel .contact-privacy {
-  margin: 0;
-  font-size: 0.85rem;
-}
-.home-page .contact-panel .contact-hint {
-  margin-top: 0.5rem;
-  color: #99f6e4;
-}
-.home-page .contact-panel .contact-status:empty {
-  display: none;
-}
-.home-page .contact-panel .contact-status[data-state="ok"] {
-  color: #4ade80;
-}
-.home-page .contact-panel .contact-status[data-state="error"] {
-  color: #fca5a5;
-}
-.home-page .contact-panel .contact-privacy {
-  color: rgba(236, 254, 255, 0.6);
-}
 @media (max-width: 720px) {
   .contact-page .contact-section {
     margin-top: 0;
     padding: 0 1.2rem;
-  }
-  .home-page .contact-panel {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

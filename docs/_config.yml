@@ -1,6 +1,7 @@
-title: "Open prices"
+title: "Open Prices"
+tagline: "On-chain crypto price datasets from Ethereum"
 author: "DeepMining Lab"
-description: "Open-data initiative providing a standardized, continuously updated historical dataset of prices"
+description: "Free on-chain crypto price datasets from Ethereum: Chainlink oracle rounds and Uniswap, SushiSwap and Curve swaps, updated daily as CSV files (CC BY-SA 4.0)."
 baseurl: "" 
 url: "https://fair.deepmining.ch"
 

@@ -1,9 +1,12 @@
 ---
 layout: page
-# title: Open Prices — Gnosis
-menu: Gnosis
+title: "Gnosis Chain price datasets (coming soon)"
+description: "On-chain crypto price datasets for Gnosis Chain are in preparation. The Ethereum datasets are already available."
+# Page vide en attendant les données : hors du menu, du sitemap et des moteurs.
+# À la publication, remettre "menu: Gnosis" et retirer les deux lignes suivantes.
+sitemap: false
+noindex: true
 permalink: /gnosis
-#subtitle: Gnosis datasets
 page_class: gnosis-page
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: page
-# title:
+title: "Ethereum price history (CSV): Chainlink and Uniswap"
+description: "Download on-chain prices of ETH, LINK, UNI, AAVE, COMP, USDC and USDT as CSV: Chainlink rounds and Uniswap, SushiSwap and Curve swaps, since December 2019."
 menu: Ethereum
 permalink: /ethereum
-# subtitle: Ethereum Datasets
 page_class: ethereum-page
 ---
 
@@ -26,7 +26,8 @@ page_class: ethereum-page
   "@context": "https://schema.org",
   "@type": "Dataset",
   "@id": "https://fair.deepmining.ch/ethereum#dataset",
-  "name": "Open Prices — Ethereum Datasets",
+  "name": "Open Prices: on-chain crypto price datasets from Ethereum",
+  "disambiguatingDescription": "Prices of crypto-assets read from the Ethereum blockchain, not retail or consumer prices.",
   "description": "Daily refreshed on-chain price datasets extracted from Ethereum Mainnet: Chainlink oracle feeds and swap events from Uniswap V2, Uniswap V3, SushiSwap V2, SushiSwap V3 and Curve pools, for ETH, LINK, UNI, AAVE, COMP and the USDC and USDT stablecoins.",
   "url": "https://fair.deepmining.ch/ethereum",
   "temporalCoverage": {{ coverage_start | append: "/.." | jsonify }},
@@ -44,6 +45,18 @@ page_class: ethereum-page
     "url": "https://www.faironchain.org"
   },
   "isAccessibleForFree": true,
+  "hasPart": {
+    "@type": "Dataset",
+    "@id": "https://doi.org/10.5281/zenodo.24342126",
+    "name": "Open Prices: fixed snapshot of the Ethereum datasets, version a87252328cd8246d",
+    "description": "Fixed copy of the 31 CSV files in the version evaluated in the OpenPrice article, from 12 December 2019 to 1 November 2026, archived on Zenodo with the evaluation material of the article.",
+    "identifier": "https://doi.org/10.5281/zenodo.24342126",
+    "url": "https://zenodo.org/records/24342126",
+    "version": "a87252328cd8246d",
+    "temporalCoverage": "2019-12-12/2026-11-01",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "isAccessibleForFree": true
+  },
   "distribution": [
     {
       "@type": "DataDownload",
@@ -108,6 +121,7 @@ page_class: ethereum-page
 .home-hero h1 {
   font-size: clamp(2.4rem, 4vw, 3.5rem);
   margin-bottom: 1rem;
+  text-wrap: balance;
 }
 .home-hero .eyebrow {
   display: inline-flex;
@@ -451,7 +465,7 @@ page_class: ethereum-page
   </div>
   <section class="home-hero">
     <span class="eyebrow">Ethereum datasets</span>
-    <h1>Open Prices — Ethereum</h1>
+    <h1>Open Prices: Ethereum on-chain crypto prices</h1>
     <p class="hero-copy">Every price below is read directly from Ethereum Mainnet: the rounds of Chainlink oracle feeds and the swap events of Uniswap, SushiSwap and Curve pools. Each CSV holds the complete history of its source and is updated daily.</p>
     <ul class="hero-stats">
       <li><strong>{{ dataset_count }}</strong><span>CSV datasets</span></li>
@@ -578,15 +592,16 @@ curl -fsS -H "X-Auth: $TOKEN" -O https://files.deepmining.ch/api/raw/ethereum/pr
         <p>Query the API from your browser, with nothing to install: pick a token, a date and a granularity, and see the price with its confidence score and provenance. Test API keys are available on request.</p>
         <div class="dataset-reference">
           <a class="dataset-button" href="{{ data.explorer_url }}" target="_blank" rel="noopener">Open the Explorer ↗</a>
-          <a class="dataset-button" href="/contact?subject=api-key">Request a test key</a>
+          <a class="dataset-button" href="/contact">Request a test key</a>
         </div>
       </div>
       <div class="usecase-card">
         <h3>License &amp; citation</h3>
-        <p>The datasets are published under CC BY-SA 4.0: you may share and adapt them, including for commercial purposes, with appropriate credit and under the same license. If you use them, please cite the FairOnChain article (Tovanich et al., BCCA 2025).</p>
+        <p>The datasets are published under CC BY-SA 4.0: you may share and adapt them, including for commercial purposes, with appropriate credit and under the same license. If you use them, please cite the FairOnChain article (Tovanich et al., BCCA 2025). A fixed snapshot of the data, up to 1 November 2026, is archived on Zenodo (CC BY 4.0).</p>
         <div class="dataset-reference">
           <a class="dataset-button" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0 ↗</a>
           <a class="dataset-button" href="https://doi.org/10.1109/BCCA66705.2025.11229695" target="_blank" rel="noopener">Cite the article ↗</a>
+          <a class="dataset-button" href="https://doi.org/10.5281/zenodo.24342126" target="_blank" rel="noopener">Zenodo snapshot ↗</a>
         </div>
       </div>
     </div>

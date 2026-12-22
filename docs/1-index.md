@@ -1,9 +1,8 @@
 ---
 layout: page
-title: Open prices
+title: Open Prices
 menu: Home
 permalink: /
-subtitle: Open-data initiative providing a standardized, continuously updated historical dataset of prices
 #hero_video: "https://media.githubusercontent.com/media/FairOnChain/faironchain.github.io/main/assets/video/home.mp4"
 #hero_video: "assets/video/home.mp4"
 hero_video: "assets/video/home_h264.mp4"
@@ -238,10 +237,11 @@ logo_img: /assets/img/faironchain-white.png
 <div class="home-page">
   <section class="home-hero">
     <span class="eyebrow">Open data, On-chain trust</span>
-    <h1>Continuously updated, research-grade crypto price history</h1>
+    <h1>Open Prices: continuously updated, research-grade on-chain crypto prices</h1>
     <p>
       Part of the <a href="https://www.faironchain.org" target="_blank" rel="noopener">FairOnChain</a> project,
-      Open Price brings together on-chain oracle and DEX pool observations into a unified, transparent archive.
+      Open Prices brings together on-chain crypto prices from Chainlink oracles and from Uniswap, SushiSwap and Curve
+      pools into a unified, transparent archive.
       The dataset is standardized, reproducible, and fully aligned with the
       <strong>FAIR</strong> principles so researchers and builders can move from question to insight without friction.
     </p>
@@ -312,7 +312,7 @@ logo_img: /assets/img/faironchain-white.png
           <li>A confidence score and the full provenance of every price</li>
           <li>No invented values: the price is <code>null</code> when no reliable source exists</li>
         </ul>
-        <p>The <strong>Open Price Explorer</strong> queries the API from your browser, with nothing to install: pick a token, a date and a granularity, and get the price with its confidence score and full provenance. It needs an API key: test keys are available on request through the <a href="/contact?subject=api-key">contact form</a>.</p>
+        <p>The <strong>Open Price Explorer</strong> queries the API from your browser, with nothing to install: pick a token, a date and a granularity, and get the price with its confidence score and full provenance. It needs an API key: test keys are available on request through the <a href="/contact">contact page</a>.</p>
         <div class="api-actions">
           <a class="cta-primary" href="{{ site.data.ethereum_datasets.explorer_url }}" target="_blank" rel="noopener">Open the Explorer ↗</a>
           <a class="cta-secondary" href="{{ site.data.ethereum_datasets.api_url }}" target="_blank" rel="noopener">Explore the API repository</a>
@@ -355,6 +355,7 @@ logo_img: /assets/img/faironchain-white.png
       <div class="usecase-card">
         <h3>How to cite</h3>
         <p>If you use these datasets, please cite: N. Tovanich, M. I. Sas, C. Lebrun, M. Thadthapong, W. J. Knottenbelt, A. Gaudinat and M. Mattavelli, “SoK: Unified Blockchain Data Structure”, <em>2025 7th International Conference on Blockchain Computing and Applications (BCCA)</em>, IEEE, 2025, pp. 310–325, doi:<a href="https://doi.org/10.1109/BCCA66705.2025.11229695" target="_blank" rel="noopener">10.1109/BCCA66705.2025.11229695</a>.</p>
+        <p>A fixed snapshot of the data (version <code>a87252328cd8246d</code>, up to 1 November 2026, CC BY 4.0) is archived on Zenodo. If you use it, please also cite it: doi:<a href="https://doi.org/10.5281/zenodo.24342126" target="_blank" rel="noopener">10.5281/zenodo.24342126</a>.</p>
       </div>
     </div>
   </section>
