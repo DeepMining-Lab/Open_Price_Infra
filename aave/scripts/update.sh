@@ -43,6 +43,38 @@ concat_with_header_sync() {
   rm "$last"
 }
 
+# Lance 'cryo logs' pour un fichier. Si l'extraction échoue, le signale dans le log sans arrêter le script.
+ECHECS_CRYO=()
+lancer_cryo() {
+  local fichier code=0 repere rapport blocs message
+  fichier=$(basename "$1")
+  shift
+  repere=$(mktemp)
+  cryo logs "$@" || code=$?
+  if [[ $code -ne 0 ]]; then
+    # Le rapport que cryo vient d'écrire liste les lots de blocs perdus (pas de rapport s'il s'est arrêté avant la fin)
+    rapport=$(find "$OUTPUT_DIR/.cryo/reports" -name '2*.json' -newer "$repere" 2>/dev/null | head -n 1) || true
+    blocs=$(grep -o '"errored_paths":\[[^]]*\]' "$rapport" 2>/dev/null | grep -oE '[0-9]+_to_[0-9]+' | sort -n | sed 's/_to_/-/' | paste -sd' ') || true
+    if [[ -n "$blocs" ]]; then
+      message="$fichier : blocs non récupérés : $blocs"
+    else
+      message="$fichier : cryo s'est arrêté avant la fin (code $code)"
+    fi
+    ECHECS_CRYO+=("$message")
+    echo "[ERROR] Échec d'extraction $message. Le script continue, des données risquent de manquer dans le CSV." >&2
+  fi
+  rm -f "$repere"
+}
+
+# Rappelle les échecs d'extraction à la fin du log, même si le script s'arrête avant la fin
+bilan_echecs_cryo() {
+  if [[ ${#ECHECS_CRYO[@]} -gt 0 ]]; then
+    echo "[ERROR] Bilan : ${#ECHECS_CRYO[@]} échec(s) d'extraction pendant ce passage" >&2
+    printf "[ERROR]   - %s\n" "${ECHECS_CRYO[@]}" >&2
+  fi
+}
+trap bilan_echecs_cryo EXIT
+
 DATA_FILE_UNISWAP="$PROJECT_DIR/data/aave_usdc_uniswap_v3_03.csv"
 DATA_FILE_CHAINLINK="$PROJECT_DIR/data/chainlink_aave_usd.csv"
 OUTPUT_DIR="$PROJECT_DIR/data/output"
@@ -91,13 +123,12 @@ echo "[INFO] Timestamp Chainlink : $start_ts_chainlink"
 
 # 3. Cryo logs
 echo "[INFO] Lancement de 'cryo logs'..."
-cryo logs \
+lancer_cryo "$DATA_FILE_UNISWAP" \
   --address 0xdceaf5d0E5E0dB9596A47C0c4120654e80B1d706 \
   --rpc $RPC \
   --output-dir $PROJECT_DIR/data/output \
   --csv \
-  --timestamps ${start_ts_uniswap}: \
-|| echo "[WARNING] 'cryo logs' a rencontré un problème... Le script continue..."
+  --timestamps ${start_ts_uniswap}:
 echo "[INFO] 'cryo logs' terminé"
 
 # 4. Traitement Uniswap
@@ -147,8 +178,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp aave_usdt : $start_ts_pool"
-cryo logs --address 0x4d1AD4a9E61BC0E5529d64f38199cCFca56F5A42 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo aave_usdt a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0x4d1AD4a9E61BC0E5529d64f38199cCFca56F5A42 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/aave_usdt_uniswap_v3_03.py" || echo "[WARNING] Échec aave_usdt_uniswap_v3_03.py"
 else
@@ -170,8 +200,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp aave_weth_v3 : $start_ts_pool"
-cryo logs --address 0x5ab53EE1d50eeF2C1DD3D5402789cd27bB52c1bB --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo aave_weth_v3 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0x5ab53EE1d50eeF2C1DD3D5402789cd27bB52c1bB --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/aave_weth_uniswap_v3_03.py" || echo "[WARNING] Échec aave_weth_uniswap_v3_03.py"
 else
@@ -193,8 +222,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp aave_eth_sushi_v2 : $start_ts_pool"
-cryo logs --address 0xD75EA151a61d06868E31F8988D28DFE5E9df57B4 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo aave_eth_sushi_v2 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0xD75EA151a61d06868E31F8988D28DFE5E9df57B4 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/aave_eth_sushiswap_v2_03.py" || echo "[WARNING] Échec aave_eth_sushiswap_v2_03.py"
 else

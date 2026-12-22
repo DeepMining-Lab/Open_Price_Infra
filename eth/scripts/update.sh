@@ -53,6 +53,38 @@ concat_with_header_sync() {
   rm "$last"
 }
 
+# Lance 'cryo logs' pour un fichier. Si l'extraction échoue, le signale dans le log sans arrêter le script.
+ECHECS_CRYO=()
+lancer_cryo() {
+  local fichier code=0 repere rapport blocs message
+  fichier=$(basename "$1")
+  shift
+  repere=$(mktemp)
+  cryo logs "$@" || code=$?
+  if [[ $code -ne 0 ]]; then
+    # Le rapport que cryo vient d'écrire liste les lots de blocs perdus (pas de rapport s'il s'est arrêté avant la fin)
+    rapport=$(find "$OUTPUT_DIR/.cryo/reports" -name '2*.json' -newer "$repere" 2>/dev/null | head -n 1) || true
+    blocs=$(grep -o '"errored_paths":\[[^]]*\]' "$rapport" 2>/dev/null | grep -oE '[0-9]+_to_[0-9]+' | sort -n | sed 's/_to_/-/' | paste -sd' ') || true
+    if [[ -n "$blocs" ]]; then
+      message="$fichier : blocs non récupérés : $blocs"
+    else
+      message="$fichier : cryo s'est arrêté avant la fin (code $code)"
+    fi
+    ECHECS_CRYO+=("$message")
+    echo "[ERROR] Échec d'extraction $message. Le script continue, des données risquent de manquer dans le CSV." >&2
+  fi
+  rm -f "$repere"
+}
+
+# Rappelle les échecs d'extraction à la fin du log, même si le script s'arrête avant la fin
+bilan_echecs_cryo() {
+  if [[ ${#ECHECS_CRYO[@]} -gt 0 ]]; then
+    echo "[ERROR] Bilan : ${#ECHECS_CRYO[@]} échec(s) d'extraction pendant ce passage" >&2
+    printf "[ERROR]   - %s\n" "${ECHECS_CRYO[@]}" >&2
+  fi
+}
+trap bilan_echecs_cryo EXIT
+
 # Chemins absolus
 DATA_FILE_UNISWAP="$PROJECT_DIR/data/eth_usdc_uniswap_v3_005.csv"
 DATA_FILE_CHAINLINK="$PROJECT_DIR/data/chainlink_eth_usd.csv"
@@ -111,13 +143,12 @@ echo "[INFO] Lancement de 'cryo logs'..."
 
 echo "$PROJECT_DIR"
 
-cryo logs \
+lancer_cryo "$DATA_FILE_UNISWAP" \
   --address 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 \
   --rpc $RPC \
   --output-dir $PROJECT_DIR/data/output \
   --csv \
-  --timestamps ${start_ts_uniswap}: \
-|| echo "[WARNING] 'cryo logs' a rencontré un problème... Le script continue..."
+  --timestamps ${start_ts_uniswap}:
 
 echo "[INFO] 'cryo logs' terminé"
 
@@ -182,8 +213,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp weth_usdc_v2 : $start_ts_pool"
-cryo logs --address 0xb4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo weth_usdc_v2 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0xb4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/weth_usdc_uniswap_v2_03.py" || echo "[WARNING] Échec weth_usdc_uniswap_v2_03.py"
 else
@@ -205,8 +235,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp weth_usdt_v2 : $start_ts_pool"
-cryo logs --address 0x0d4a11d5EEaaC28EC3F61d100dAF4d40471f1852 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo weth_usdt_v2 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0x0d4a11d5EEaaC28EC3F61d100dAF4d40471f1852 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/weth_usdt_uniswap_v2_03.py" || echo "[WARNING] Échec weth_usdt_uniswap_v2_03.py"
 else
@@ -229,8 +258,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp crvusd_weth_curve : $start_ts_pool"
-cryo logs --address 0x6e5492f8Ea2370844eE098a56dD88e1717E4A9C2 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo crvusd_weth_curve a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0x6e5492f8Ea2370844eE098a56dD88e1717E4A9C2 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/crvusd_weth_curve.py" || echo "[WARNING] Échec crvusd_weth_curve.py"
 else

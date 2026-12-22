@@ -43,6 +43,38 @@ concat_with_header_sync() {
   rm "$last"
 }
 
+# Lance 'cryo logs' pour un fichier. Si l'extraction échoue, le signale dans le log sans arrêter le script.
+ECHECS_CRYO=()
+lancer_cryo() {
+  local fichier code=0 repere rapport blocs message
+  fichier=$(basename "$1")
+  shift
+  repere=$(mktemp)
+  cryo logs "$@" || code=$?
+  if [[ $code -ne 0 ]]; then
+    # Le rapport que cryo vient d'écrire liste les lots de blocs perdus (pas de rapport s'il s'est arrêté avant la fin)
+    rapport=$(find "$OUTPUT_DIR/.cryo/reports" -name '2*.json' -newer "$repere" 2>/dev/null | head -n 1) || true
+    blocs=$(grep -o '"errored_paths":\[[^]]*\]' "$rapport" 2>/dev/null | grep -oE '[0-9]+_to_[0-9]+' | sort -n | sed 's/_to_/-/' | paste -sd' ') || true
+    if [[ -n "$blocs" ]]; then
+      message="$fichier : blocs non récupérés : $blocs"
+    else
+      message="$fichier : cryo s'est arrêté avant la fin (code $code)"
+    fi
+    ECHECS_CRYO+=("$message")
+    echo "[ERROR] Échec d'extraction $message. Le script continue, des données risquent de manquer dans le CSV." >&2
+  fi
+  rm -f "$repere"
+}
+
+# Rappelle les échecs d'extraction à la fin du log, même si le script s'arrête avant la fin
+bilan_echecs_cryo() {
+  if [[ ${#ECHECS_CRYO[@]} -gt 0 ]]; then
+    echo "[ERROR] Bilan : ${#ECHECS_CRYO[@]} échec(s) d'extraction pendant ce passage" >&2
+    printf "[ERROR]   - %s\n" "${ECHECS_CRYO[@]}" >&2
+  fi
+}
+trap bilan_echecs_cryo EXIT
+
 DATA_FILE_UNISWAP="$PROJECT_DIR/data/link_usdc_uniswap_v3_03.csv"
 DATA_FILE_CHAINLINK="$PROJECT_DIR/data/chainlink_link_usd.csv"
 OUTPUT_DIR="$PROJECT_DIR/data/output"
@@ -91,13 +123,12 @@ echo "[INFO] Timestamp Chainlink : $start_ts_chainlink"
 
 # 3. Cryo logs
 echo "[INFO] Lancement de 'cryo logs'..."
-cryo logs \
+lancer_cryo "$DATA_FILE_UNISWAP" \
   --address 0xFAD57d2039C21811C8F2B5D5B65308aa99D31559 \
   --rpc $RPC \
   --output-dir $PROJECT_DIR/data/output \
   --csv \
-  --timestamps ${start_ts_uniswap}: \
-|| echo "[WARNING] 'cryo logs' a rencontré un problème... Le script continue..."
+  --timestamps ${start_ts_uniswap}:
 echo "[INFO] 'cryo logs' terminé"
 
 # 4. Traitement Uniswap
@@ -147,8 +178,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp link_usdt : $start_ts_pool"
-cryo logs --address 0xac5A2c404EbBa22A869998089Ac7893fF4E1F0A7 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo link_usdt a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0xac5A2c404EbBa22A869998089Ac7893fF4E1F0A7 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/link_usdt_uniswap_v3_03.py" || echo "[WARNING] Échec link_usdt_uniswap_v3_03.py"
 else
@@ -170,8 +200,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp link_weth_v3 : $start_ts_pool"
-cryo logs --address 0xa6CC3C2531Fdaa6Ae1A3CA84c2855806728693e8 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo link_weth_v3 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0xa6CC3C2531Fdaa6Ae1A3CA84c2855806728693e8 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/link_weth_uniswap_v3_03.py" || echo "[WARNING] Échec link_weth_uniswap_v3_03.py"
 else
@@ -193,8 +222,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp link_weth_v2 : $start_ts_pool"
-cryo logs --address 0xa2107fa5B38d9BbD2C461D6EDf11B11A50F6b974 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo link_weth_v2 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0xa2107fa5B38d9BbD2C461D6EDf11B11A50F6b974 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/link_weth_uniswap_v2_03.py" || echo "[WARNING] Échec link_weth_uniswap_v2_03.py"
 else
@@ -216,8 +244,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp link_eth_sushi_v2 : $start_ts_pool"
-cryo logs --address 0xc40d16476380e4037e6b1a2594cAF6a6Cc8Da967 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo link_eth_sushi_v2 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0xc40d16476380e4037e6b1a2594cAF6a6Cc8Da967 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/link_eth_sushiswap_v2_03.py" || echo "[WARNING] Échec link_eth_sushiswap_v2_03.py"
 else
@@ -239,8 +266,7 @@ else
   start_ts_pool=$(( $(date -d "$last_iso_pool" +"%s") + 1 ))
 fi
 echo "[INFO] Timestamp link_eth_sushi_v3 : $start_ts_pool"
-cryo logs --address 0xA5F43B0EBaEfbEd5B1f1bFc809AF15254EA1e9c4 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}: \
-  || echo "[WARNING] cryo link_eth_sushi_v3 a rencontré un problème..."
+lancer_cryo "$DATA_FILE_POOL" --address 0xA5F43B0EBaEfbEd5B1f1bFc809AF15254EA1e9c4 --rpc $RPC --output-dir "$OUTPUT_DIR" --csv --timestamps ${start_ts_pool}:
 if ls "$OUTPUT_DIR"/*.csv >/dev/null 2>&1; then
   python3 "$PROJECT_DIR/scripts/link_eth_sushiswap_v3_03.py" || echo "[WARNING] Échec link_eth_sushiswap_v3_03.py"
 else
