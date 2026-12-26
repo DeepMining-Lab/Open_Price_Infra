@@ -7,12 +7,12 @@ Open Price UNI is an open-data initiative providing a standardized, continuously
 
 | Dataset                          | End Date Available              | CSV File                                      |
 |----------------------------------|---------------------------------|-----------------------------------------------|
-| **Chainlink UNI/USD**         | 2026-12-25 20:01:11 UTC      | `data/chainlink_uni_usd.csv`                 |
-| **Uniswap V3 UNI/USDC**      | 2026-12-25 17:32:59 UTC        | `data/uni_usdc_uniswap_v3_03.csv`            |
-| **Uniswap V3 UNI/USDT**      | 2026-12-25 20:15:59 UTC           | `data/uni_usdt_uniswap_v3_03.csv`            |
-| **Uniswap V3 UNI/WETH**      | 2026-12-25 20:16:11 UTC        | `data/uni_weth_uniswap_v3_03.csv`            |
+| **Chainlink UNI/USD**         | 2026-12-26 20:24:23 UTC      | `data/chainlink_uni_usd.csv`                 |
+| **Uniswap V3 UNI/USDC**      | 2026-12-26 19:21:11 UTC        | `data/uni_usdc_uniswap_v3_03.csv`            |
+| **Uniswap V3 UNI/USDT**      | 2026-12-26 20:27:23 UTC           | `data/uni_usdt_uniswap_v3_03.csv`            |
+| **Uniswap V3 UNI/WETH**      | 2026-12-26 20:12:59 UTC        | `data/uni_weth_uniswap_v3_03.csv`            |
 | **SushiSwap V3 UNI/ETH**     | 2026-09-18 07:18:59 UTC       | `data/uni_eth_sushiswap_v3_03.csv`           |
-| **Uniswap V2 UNI/WETH**      | 2026-12-25 20:16:11 UTC        | `data/uni_weth_uniswap_v2_03.csv`            |
+| **Uniswap V2 UNI/WETH**      | 2026-12-26 20:16:11 UTC        | `data/uni_weth_uniswap_v2_03.csv`            |
 
 ---
 
